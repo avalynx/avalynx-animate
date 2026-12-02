@@ -1,0 +1,52 @@
+{
+  "name": "avalynx-animate",
+  "title": "AvalynxAnimate",
+  "description": "AvalynxAnimate is a lightweight vanilla JavaScript animation library with scroll and visibility triggers.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "main": "dist/js/avalynx-animate.js",
+  "module": "dist/js/avalynx-animate.esm.js",
+  "style": "dist/css/avalynx-animate.css",
+  "files": [
+    "dist/css/avalynx-animate.css",
+    "dist/js/avalynx-animate.js",
+    "dist/js/avalynx-animate.esm.js"
+  ],
+  "keywords": [
+    "avalynx",
+    "animate",
+    "animation",
+    "scroll",
+    "observer",
+    "component"
+  ],
+  "ignore": [
+    "package.json"
+  ],
+  "author": {
+    "name": "Juergen Schwind and the AvalynxAnimate Authors",
+    "url": "https://github.com/avalynx/avalynx-animate/graphs/contributors"
+  },
+  "homepage": "https://github.com/avalynx/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/avalynx/avalynx-animate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/avalynx/avalynx-animate/issues"
+  },
+  "scripts": {
+    "test": "jest",
+    "build": "shx rm -rf dist; shx mkdir -p dist/js/; shx cp src/js/avalynx-animate.js dist/js/avalynx-animate.js; shx cp src/js/avalynx-animate.js dist/js/avalynx-animate.esm.js; node build.js dist/js/avalynx-animate.esm.js; shx mkdir -p dist/css/; shx cp src/css/avalynx-animate.css dist/css/avalynx-animate.css"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@babel/core": "^8.0.7",
+    "@babel/preset-env": "^8.0.7",
+    "babel-jest": "^30.5.2",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "shelljs": "^0.10.0",
+    "shx": "^0.4.0"
+  }
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Hover cards | AvalynxAnimate Example</title>
+
+	<!-- Bootstrap 5.3 -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/js/bootstrap.bundle.min.js"></script>
+
+	<!-- Highlight.js 11.9 -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9/build/styles/default.min.css">
+	<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9/build/highlight.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9/build/languages/javascript.min.js"></script>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9/build/styles/stackoverflow-light.min.css" id="hljsTheme">
+	<script>hljs.highlightAll();</script>
+
+	<!-- AvalynxAnimate -->
+	<link rel="stylesheet" href="../src/css/avalynx-animate.css">
+	<script src="../src/js/avalynx-animate.js"></script>
+
+	<!-- Example helper -->
+	<link href="./css/helper.css" rel="stylesheet">
+	<script src="./js/helper.js"></script>
+
+	<style>
+		/* Layout only — all hover effects come from AvalynxAnimate. */
+		.hover-card { overflow: hidden; }
+	</style>
+</head>
+<body>
+
+<div class="container py-5">
+
+	<a class="btn btn-secondary float-end m-3" href=".">Back</a> <button id="modeToggle" class="btn btn-primary float-end m-3">Toggle to Dark Mode</button>
+
+	<br/>
+	<br/>
+	<br/>
+	<br/>
+	<div class="alert alert-info">
+		Move the mouse over a card — only the image reacts. Every effect is a native <code>data-avalynx-animate-hover</code> attribute of AvalynxAnimate.
+	</div>
+
+	<div id="grid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 py-3"></div>
+
+	<h3>Source of example<a class="p-1 float-end btn btn-secondary btn-small" id="copyButton">Copy to clipboard</a></h3>
+	<pre><code class="language-javascript" id="codeBlock">
+const effects = [
+	['shake', 'Short horizontal tremble — the classic.'],
+	['jiggle', 'Tiny rotational wiggle.'],
+	['grow', 'Grows gently while you hover.'],
+	['shrink', 'Shrinks gently while you hover.'],
+	['pop', 'One playful overshoot.'],
+	['bounce', 'Quick hop up and down.'],
+	['tada', 'Celebratory scale-and-tilt wobble.'],
+	['heartbeat', 'Double pulse like a heartbeat.']
+];
+const images = ['img/pexels-photo-250591.jpeg', 'img/pexels-photo-459335.jpeg', 'img/pexels-photo-757889.jpeg'];
+const grid = document.getElementById('grid');
+effects.forEach(function (effect, i) {
+	const col = document.createElement('div');
+	col.className = 'col';
+	col.setAttribute('data-avalynx-animate', 'fade-up');
+	col.setAttribute('data-avalynx-animate-delay', String((i % 4) * 100));
+	col.innerHTML = '&lt;div class="card h-100 shadow-sm hover-card" data-avalynx-animate-hover="' + effect[0] + '" data-avalynx-animate-hover-target=".card-img-top"&gt;'
+		+ '&lt;img src="' + images[i % images.length] + '" class="card-img-top" alt="AvalynxAnimate hover example"&gt;'
+		+ '&lt;div class="card-body"&gt;&lt;h5 class="card-title"&gt;&lt;code&gt;hover: ' + effect[0] + '&lt;/code&gt;&lt;/h5&gt;&lt;p class="card-text mb-0"&gt;' + effect[1] + '&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;';
+	grid.appendChild(col);
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+	AvalynxAnimate.init({ duration: 800 });
+});
+	</code></pre>
+
+	<a href="https://github.com/avalynx/avalynx-animate" target="_blank" class="btn btn-primary">AvalynxAnimate on GitHub</a> <a href="https://github.com/avalynx/" target="_blank" class="btn btn-primary">Avalynx on GitHub</a>
+
+</div>
+
+<script>
+	const effects = [
+		['shake', 'Short horizontal tremble — the classic.'],
+		['jiggle', 'Tiny rotational wiggle.'],
+		['grow', 'Grows gently while you hover.'],
+		['shrink', 'Shrinks gently while you hover.'],
+		['pop', 'One playful overshoot.'],
+		['bounce', 'Quick hop up and down.'],
+		['tada', 'Celebratory scale-and-tilt wobble.'],
+		['heartbeat', 'Double pulse like a heartbeat.']
+	];
+	const images = ['img/pexels-photo-250591.jpeg', 'img/pexels-photo-459335.jpeg', 'img/pexels-photo-757889.jpeg'];
+	const grid = document.getElementById('grid');
+	effects.forEach(function (effect, i) {
+		const col = document.createElement('div');
+		col.className = 'col';
+		col.setAttribute('data-avalynx-animate', 'fade-up');
+		col.setAttribute('data-avalynx-animate-delay', String((i % 4) * 100));
+		col.innerHTML = '<div class="card h-100 shadow-sm hover-card" data-avalynx-animate-hover="' + effect[0] + '" data-avalynx-animate-hover-target=".card-img-top">'
+			+ '<img src="' + images[i % images.length] + '" class="card-img-top" alt="AvalynxAnimate hover example">'
+			+ '<div class="card-body"><h5 class="card-title"><code>hover: ' + effect[0] + '</code></h5><p class="card-text mb-0">' + effect[1] + '</p></div></div>';
+		grid.appendChild(col);
+	});
+
+	document.addEventListener('DOMContentLoaded', function () {
+		AvalynxAnimate.init({ duration: 800 });
+	});
+</script>
+
+</body>
+</html>

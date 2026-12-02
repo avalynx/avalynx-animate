@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Basic animations | AvalynxAnimate Example</title>
+
+	<!-- Bootstrap 5.3 -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/js/bootstrap.bundle.min.js"></script>
+
+	<!-- Highlight.js 11.9 -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9/build/styles/default.min.css">
+	<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9/build/highlight.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9/build/languages/javascript.min.js"></script>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9/build/styles/stackoverflow-light.min.css" id="hljsTheme">
+	<script>hljs.highlightAll();</script>
+
+	<!-- AvalynxAnimate -->
+	<link rel="stylesheet" href="../src/css/avalynx-animate.css">
+	<script src="../src/js/avalynx-animate.js"></script>
+
+	<!-- Example helper -->
+	<link href="./css/helper.css" rel="stylesheet">
+	<script src="./js/helper.js"></script>
+
+	<style>
+		/* Jede Station der Reise: viel Scroll-Strecke, ein Effekt pro Abschnitt */
+		.anim-stage { min-height: 90vh; display: flex; align-items: center; }
+		.anim-stage .card { max-width: 36rem; width: 100%; }
+	</style>
+</head>
+<body>
+
+<div class="container py-5">
+
+	<a class="btn btn-secondary float-end m-3" href=".">Back</a> <button id="modeToggle" class="btn btn-primary float-end m-3">Toggle to Dark Mode</button>
+
+	<br/>
+	<br/>
+	<br/>
+	<br/>
+	<div class="alert alert-info">
+		Every card below carries a single <code>data-avalynx-animate</code> attribute. Keep scrolling to walk through the full journey from <code>fade</code> to <code>mask-circle</code>.
+	</div>
+
+	<div class="alert alert-success">
+		Pictures by <a href="https://www.pexels.com/" target="_blank">Pexels</a> THANK YOU!
+	</div>
+
+	<div class="sticky-top z-3 my-3 py-2 px-3 d-flex align-items-center justify-content-center gap-2 bg-body border rounded-3 shadow-sm">
+		<div class="form-check form-switch mb-0">
+			<input class="form-check-input" type="checkbox" role="switch" id="repeatToggle" autocomplete="off">
+			<label class="form-check-label" for="repeatToggle">Repeat animations (<code>once: false</code> + <code>mirror: true</code>)</label>
+		</div>
+	</div>
+
+	<div id="stages"></div>
+
+	<h3>Source of example<a class="p-1 float-end btn btn-secondary btn-small" id="copyButton">Copy to clipboard</a></h3>
+	<pre><code class="language-javascript" id="codeBlock">
+const journey = [
+	['fade', 'Pure opacity — the gentle start.'],
+	['fade-up', 'Opacity plus a soft upward move.'],
+	['fade-down', 'The same, coming from above.'],
+	['fade-left', 'Sliding in from the left.'],
+	['fade-right', 'Sliding in from the right.'],
+	['slide-up', 'Full-width slide over the whole distance.'],
+	['flip-left', '3D rotateY entrance.'],
+	['zoom-in', 'Scaling up into place.'],
+	['zoom-out', 'Scaling down into place.'],
+	['blur-in', 'Shifting from blurred to sharp.'],
+	['blur-in-up', 'Blur combined with movement.'],
+	['pop', 'Overshoot scaling for playful accents.'],
+	['tilt-in-left', 'Perspective tilt while entering.'],
+	['roll-in-right', 'Full rotation while rolling in.'],
+	['mask-wipe-left', 'A clip-path wipe revealing the card.'],
+	['mask-circle', 'Revealed from a circle at the center.']
+];
+const images = ['img/pexels-photo-250591.jpeg', 'img/pexels-photo-459335.jpeg', 'img/pexels-photo-757889.jpeg'];
+const stages = document.getElementById('stages');
+journey.forEach(function (step, i) {
+	const section = document.createElement('section');
+	section.className = 'anim-stage';
+	section.setAttribute('data-avalynx-animate', step[0]);
+	section.innerHTML = '&lt;div class="card shadow-sm mx-auto"&gt;'
+		+ '&lt;img src="' + images[i % images.length] + '" class="card-img-top" alt="AvalynxAnimate example image"&gt;'
+		+ '&lt;div class="card-body"&gt;&lt;h5 class="card-title"&gt;&lt;code&gt;' + step[0] + '&lt;/code&gt;&lt;/h5&gt;&lt;p class="card-text mb-0"&gt;' + step[1] + '&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;';
+	stages.appendChild(section);
+});
+
+const repeatToggle = document.getElementById('repeatToggle');
+
+function applyAnimationMode() {
+	if (AvalynxAnimate.instance !== null) {
+		AvalynxAnimate.instance.destroy();
+		AvalynxAnimate.instance = null;
+	}
+	AvalynxAnimate.init({
+		duration: 1200,
+		once: !repeatToggle.checked,
+		mirror: repeatToggle.checked
+	});
+}
+
+repeatToggle.addEventListener('change', applyAnimationMode);
+
+document.addEventListener('DOMContentLoaded', function () {
+	applyAnimationMode();
+});
+	</code></pre>
+
+	<a href="https://github.com/avalynx/avalynx-animate" target="_blank" class="btn btn-primary">AvalynxAnimate on GitHub</a> <a href="https://github.com/avalynx/" target="_blank" class="btn btn-primary">Avalynx on GitHub</a>
+
+</div>
+
+<script>
+	const journey = [
+		['fade', 'Pure opacity — the gentle start.'],
+		['fade-up', 'Opacity plus a soft upward move.'],
+		['fade-down', 'The same, coming from above.'],
+		['fade-left', 'Sliding in from the left.'],
+		['fade-right', 'Sliding in from the right.'],
+		['slide-up', 'Full-width slide over the whole distance.'],
+		['flip-left', '3D rotateY entrance.'],
+		['zoom-in', 'Scaling up into place.'],
+		['zoom-out', 'Scaling down into place.'],
+		['blur-in', 'Shifting from blurred to sharp.'],
+		['blur-in-up', 'Blur combined with movement.'],
+		['pop', 'Overshoot scaling for playful accents.'],
+		['tilt-in-left', 'Perspective tilt while entering.'],
+		['roll-in-right', 'Full rotation while rolling in.'],
+		['mask-wipe-left', 'A clip-path wipe revealing the card.'],
+		['mask-circle', 'Revealed from a circle at the center.']
+	];
+	const images = ['img/pexels-photo-250591.jpeg', 'img/pexels-photo-459335.jpeg', 'img/pexels-photo-757889.jpeg'];
+	const stages = document.getElementById('stages');
+	journey.forEach(function (step, i) {
+		const section = document.createElement('section');
+		section.className = 'anim-stage';
+		section.setAttribute('data-avalynx-animate', step[0]);
+		section.innerHTML = '<div class="card shadow-sm mx-auto">'
+			+ '<img src="' + images[i % images.length] + '" class="card-img-top" alt="AvalynxAnimate example image">'
+			+ '<div class="card-body"><h5 class="card-title"><code>' + step[0] + '</code></h5><p class="card-text mb-0">' + step[1] + '</p></div></div>';
+		stages.appendChild(section);
+	});
+
+	const repeatToggle = document.getElementById('repeatToggle');
+
+	function applyAnimationMode() {
+		if (AvalynxAnimate.instance !== null) {
+			AvalynxAnimate.instance.destroy();
+			AvalynxAnimate.instance = null;
+		}
+		AvalynxAnimate.init({
+			duration: 1200,
+			once: !repeatToggle.checked,
+			mirror: repeatToggle.checked
+		});
+	}
+
+	repeatToggle.addEventListener('change', applyAnimationMode);
+
+	document.addEventListener('DOMContentLoaded', function () {
+		applyAnimationMode();
+	});
+</script>
+
+</body>
+</html>

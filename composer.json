@@ -1,0 +1,27 @@
+{
+    "name": "avalynx/avalynx-animate",
+    "description": "AvalynxAnimate is a lightweight vanilla JavaScript animation library with scroll and visibility triggers.",
+    "keywords": [
+        "avalynx",
+        "animate",
+        "animation",
+        "scroll",
+        "observer",
+        "component"
+    ],
+    "homepage": "https://github.com/avalynx/avalynx-animate",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Juergen Schwind and the AvalynxAnimate Authors",
+            "homepage": "https://github.com/avalynx/avalynx-animate/graphs/contributors"
+        }
+    ],
+    "require": {},
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/avalynx/avalynx-animate.git"
+        }
+    ]
+}

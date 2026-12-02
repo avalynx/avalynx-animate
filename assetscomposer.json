@@ -1,0 +1,12 @@
+{
+  "name": "avalynx/avalynx-animate",
+  "files": [
+    "dist/css/avalynx-animate.css",
+    "dist/js/avalynx-animate.esm.js",
+    "dist/js/avalynx-animate.js"
+  ],
+  "files-dev": [
+    "src/css/avalynx-animate.css",
+    "src/js/avalynx-animate.js"
+  ]
+}
